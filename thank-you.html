@@ -55,14 +55,14 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10483812&fmt=gif" />
 </noscript>
 <!-- End LinkedIn Insight Tag -->
-<!-- Lead conversion: fires only when the visitor arrived from the contact form.
+<!-- Lead conversion: fires only when the visitor arrived from the contact or real estate form.
      Netlify Forms redirects here only after a successful submission.
      LinkedIn conversion is URL-based on /thank-you in Campaign Manager. -->
 <script>
 (function(){
   try {
     var ref = new URL(document.referrer);
-    if (ref.host === location.host && /^\/contact(\.html)?\/?$/.test(ref.pathname)) {
+    if (ref.host === location.host && /^\/(contact(\.html)?|real-estate(\/index\.html)?)\/?$/.test(ref.pathname)) {
       gtag('event', 'generate_lead');
       fbq('track', 'Lead');
     }
